@@ -7,8 +7,8 @@ html
     <title>Favoritos del Hogar | Recomendaciones</title>
     <style>
         :root {
-            --primary: #ffe600; /* Amarillo estilo Mercado Libre */
-            --secondary: #2d3277; /* Azul oscuro contraste */
+            --primary: #ffe600;
+            --secondary: #2d3277;
             --bg: #f5f5f5;
             --card-bg: #ffffff;
             --text: #333333;
@@ -41,7 +41,7 @@ html
         /* Tarjeta de Producto */
         .card { background: var(--card-bg); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s; }
         .card:hover { transform: translateY(-3px); }
-        .card img { width: 100%; height: 170px; object-fit: contain; background: #fff; padding: 10px; border-bottom: 1px solid #f0f0f0; }
+        .card img { width: 100%; height: 180px; object-fit: contain; background: #fff; padding: 10px; border-bottom: 1px solid #f0f0f0; }
         .card-body { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
         .tag { font-size: 0.7rem; text-transform: uppercase; color: var(--secondary); font-weight: bold; margin-bottom: 4px; }
         .card-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; line-height: 1.3; color: var(--text); }
@@ -63,12 +63,13 @@ html
 
 <div class="container">
     <div class="controls">
-        <input type="text" id="searchInput" placeholder="🔍 Buscar producto (ej. dispensador, organizador)...">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar producto (ej. toallas, sudadera)...">
         <div class="filters">
             <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
             <button class="filter-btn" onclick="filterProducts('hogar', this)">🏡 Hogar</button>
             <button class="filter-btn" onclick="filterProducts('ropa', this)">🧥 Prendas de vestir</button>
         </div>
+    </div>
 
     <div class="grid" id="productGrid">
         <!-- Los productos se cargan automáticamente desde la lista de abajo -->
@@ -88,17 +89,18 @@ html
             titulo: "Toallas Yuriria",
             descripcion: "Toallas súper suaves y absorbentes en 3 colores.",
             categoria: "hogar",
-            imagen: "https://http2.mlstatic.com/D_NQ_NP_2X_652488-MLA116429812326_092026-F.webp",
-            enlace: "https://meli.la/11fvyKy"
+            imagen: "https://mlstatic.com",
+            enlace: "https://meli.la"
         },
         {
             titulo: "Sudadera Cobija",
             descripcion: "Sudadera hoodie afelpada, ideal para quitarte el frío.",
             categoria: "ropa",
-            imagen: "https://http2.mlstatic.com/D_NQ_NP_2X_688751-MLM79674855069_092024-F-sudadera-cobija-hoodie-con-capucha-afelpada-calientita-suave.webp",
+            imagen: "https://mlstatic.com",
             enlace: "https://meli.la"
         }
     ];
+
     // ==========================================
     // LÓGICA DE FUNCIONAMIENTO (NO TOCAR)
     // ==========================================
@@ -119,7 +121,7 @@ html
         filtered.forEach(p => {
             grid.innerHTML += `
                 <div class="card">
-                    <img src="${p.imagen}" alt="${p.titulo}" loading="lazy">
+                    <img src="${p.imagen}" alt="${p.titulo}" loading="lazy" onerror="this.src='https://placehold.co{encodeURIComponent(p.titulo)}'">
                     <div class="card-body">
                         <div>
                             <div class="tag">${p.categoria}</div>
