@@ -1,4 +1,27 @@
 html
+<!-- Botón flotante de música -->
+<audio id="bgMusic" loop>
+    <source src="./mp3.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn" onclick="toggleMusic()" style="position:fixed; bottom:20px; right:20px; background:#2d3277; color:#fff; border:none; border-radius:50px; padding:12px 18px; font-size:0.9rem; font-weight:bold; box-shadow:0 4px 10px rgba(0,0,0,0.2); cursor:pointer; z-index:1000;">
+    🎵 Música
+</button>
+
+<script>
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    bgMusic.volume = 0.25; // Volumen suave al 25%
+
+    function toggleMusic() {
+        if (bgMusic.paused) {
+            bgMusic.play();
+            musicBtn.innerHTML = '⏸️ Pausar';
+        } else {
+            bgMusic.pause();
+            musicBtn.innerHTML = '🎵 Música';
+        }
+    }
+</script>
 <!DOCTYPE html>
 <html lang="es">
 <head>
