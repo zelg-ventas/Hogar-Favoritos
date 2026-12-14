@@ -66,11 +66,9 @@ html
         <input type="text" id="searchInput" placeholder="🔍 Buscar producto (ej. dispensador, organizador)...">
         <div class="filters">
             <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
-            <button class="filter-btn" onclick="filterProducts('cocina', this)">🍳 Cocina</button>
-            <button class="filter-btn" onclick="filterProducts('organizacion', this)">📦 Organización</button>
-            <button class="filter-btn" onclick="filterProducts('limpieza', this)">✨ Limpieza</button>
+            <button class="filter-btn" onclick="filterProducts('hogar', this)">🏡 Hogar</button>
+            <button class="filter-btn" onclick="filterProducts('ropa', this)">🧥 Prendas de vestir</button>
         </div>
-    </div>
 
     <div class="grid" id="productGrid">
         <!-- Los productos se cargan automáticamente desde la lista de abajo -->
@@ -89,19 +87,19 @@ html
         {
             titulo: "Toallas Yuriria",
             descripcion: "Toallas súper suaves y absorbentes en 3 colores.",
-            categoria: "Hogar",
+            categoria: "hogar",
             imagen: "https://http2.mlstatic.com/D_NQ_NP_2X_652488-MLA116429812326_092026-F.webp",
-            enlace: "https://meli.la/11fvyKy" // <-- PEGA AQUÍ TU ENLACE DE AFILIADO
+            enlace: "https://meli.la/11fvyKy"
         },
         {
             titulo: "Sudadera Cobija",
-            descripcion: "Ideal para quitarte el frio.",
-            categoria: "prendas de vestir",
-            imagen: "https://https://http2.mlstatic.com/D_NQ_NP_2X_688751-MLM79674855069_092024-F-sudadera-cobija-hoodie-con-capucha-afelpada-calientita-suave.webp",
-            enlace: "https://http2.mlstatic.com/D_NQ_NP_2X_688751-MLM79674855069_092024-F-sudadera-cobija-hoodie-con-capucha-afelpada-calientita-suave.webp" // <-- PEGA AQUÍ TU ENLACE DE AFILIADO
-        },
-        {
-                // ==========================================
+            descripcion: "Sudadera hoodie afelpada, ideal para quitarte el frío.",
+            categoria: "ropa",
+            imagen: "https://http2.mlstatic.com/D_NQ_NP_2X_688751-MLM79674855069_092024-F-sudadera-cobija-hoodie-con-capucha-afelpada-calientita-suave.webp",
+            enlace: "https://meli.la"
+        }
+    ];
+    // ==========================================
     // LÓGICA DE FUNCIONAMIENTO (NO TOCAR)
     // ==========================================
     const grid = document.getElementById('productGrid');
