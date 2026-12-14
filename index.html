@@ -1,27 +1,4 @@
 html
-<!-- Botón flotante de música -->
-<audio id="bgMusic" loop>
-    <source src="./mp3.mp3" type="audio/mpeg">
-</audio>
-<button id="musicBtn" onclick="toggleMusic()" style="position:fixed; bottom:20px; right:20px; background:#2d3277; color:#fff; border:none; border-radius:50px; padding:12px 18px; font-size:0.9rem; font-weight:bold; box-shadow:0 4px 10px rgba(0,0,0,0.2); cursor:pointer; z-index:1000;">
-    🎵 Música
-</button>
-
-<script>
-    const bgMusic = document.getElementById('bgMusic');
-    const musicBtn = document.getElementById('musicBtn');
-    bgMusic.volume = 0.25; // Volumen suave al 25%
-
-    function toggleMusic() {
-        if (bgMusic.paused) {
-            bgMusic.play();
-            musicBtn.innerHTML = '⏸️ Pausar';
-        } else {
-            bgMusic.pause();
-            musicBtn.innerHTML = '🎵 Música';
-        }
-    }
-</script>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -38,7 +15,7 @@ html
             --text-light: #666666;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 60px; }
         
         /* Encabezado */
         header { background-color: var(--primary); padding: 24px 16px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
@@ -54,7 +31,7 @@ html
         #searchInput:focus { border-color: var(--secondary); }
         
         .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-        .filter-btn { background: #fff; border: 1px solid #ddd; padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+        .filter-btn { background: #fff; border: 1px solid #ddd; padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; white-space: nowrap; transition: 0.2s; text-transform: capitalize; }
         .filter-btn.active { background: var(--secondary); color: #fff; border-color: var(--secondary); font-weight: bold; }
 
         /* Cuadrícula de Productos */
@@ -73,69 +50,147 @@ html
         .btn-buy { display: block; text-align: center; background-color: #3483fa; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 0.9rem; transition: background 0.2s; }
         .btn-buy:hover { background-color: #2968c8; }
 
-        /* Pie de página legal (Obligatorio para afiliados) */
+        .status-msg { text-align: center; grid-column: 1 / -1; padding: 30px; color: var(--text-light); font-size: 0.95rem; }
+
+        /* Botón flotante de música */
+        #musicBtn { position: fixed; bottom: 20px; right: 20px; background: var(--secondary); color: #fff; border: none; border-radius: 50px; padding: 12px 18px; font-size: 0.9rem; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer; z-index: 1000; }
+
+        /* Pie de página legal */
         footer { text-align: center; margin-top: 40px; padding: 0 16px; font-size: 0.75rem; color: var(--text-light); }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>🏡 ZELG Esenciales para tu Hogar</h1>
+    <h1>🏡 Esenciales para tu Hogar</h1>
     <p>Encuentra aquí todos los productos virales y prácticos que viste en mis videos. Toca cualquiera para verlo en Mercado Libre.</p>
 </header>
 
 <div class="container">
     <div class="controls">
-        <input type="text" id="searchInput" placeholder="🔍 Buscar producto (ej. toallas, sudadera)...">
-        <div class="filters">
-            <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
-            <button class="filter-btn" onclick="filterProducts('hogar', this)">🏡 Hogar</button>
-            <button class="filter-btn" onclick="filterProducts('ropa', this)">🧥 Prendas de vestir</button>
-            <button class="filter-btn" onclick="filterProducts('colchones', this)">🛏️ Colchones</button>
+        <input type="text" id="searchInput" placeholder="🔍 Buscar producto...">
+        <div class="filters" id="filterContainer">
+            <!-- Los botones de categoría se crean solos desde Google Sheets -->
         </div>
     </div>
 
     <div class="grid" id="productGrid">
-        <!-- Los productos se cargan automáticamente desde la lista de abajo -->
+        <div class="status-msg">Cargando catálogo...</div>
     </div>
 </div>
+
+<!-- Reproductor de música opcional -->
+<audio id="bgMusic" loop>
+    <source src="./musica.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn" onclick="toggleMusic()">🎵 Música</button>
 
 <footer>
     <p>Como Afiliado de Mercado Libre, percibo ingresos por las compras adscritas que cumplen los requisitos aplicables. Los precios y disponibilidad pueden variar.</p>
 </footer>
 
 <script>
-    // ==========================================
-    // AQUÍ AGREGAS O EDITAS TUS PRODUCTOS
-    // ==========================================
-        const productos = [
+    // =========================================================
+    // PEGA AQUÍ EL ENLACE CSV DE TU GOOGLE SHEETS PUBLICADO
+    // =========================================================
+    const GOOGLE_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRB-NLikQWTVEQFXnjXbZYt0iMiqjn_aLsCdnoA7kvV6Akh85_TPKvNUJF0zTOXOEPpNKEQJFOk0uuW/pub?gid=0&single=true&output=csv";
+
+    const productosRespaldo = [
         {
             titulo: "Toallas Yuriria",
             descripcion: "Toallas súper suaves y absorbentes en 3 colores.",
             categoria: "hogar",
-            imagen: "https://http2.mlstatic.com/D_NQ_NP_2X_652488-MLA116429812326_092026-F.webp",
-            enlace: "https://meli.la/1Z26nUq"
+            imagen: "./toallas.jpg",
+            enlace: "https://meli.la"
         },
         {
             titulo: "Sudadera Cobija",
             descripcion: "Sudadera hoodie afelpada, ideal para quitarte el frío.",
-            categoria: "ropa",
-            imagen: "https://http2.mlstatic.com/D_NQ_NP_2X_609302-MLM97666993905_112025-F-sudadera-cobija-hoodie-con-capucha-afelpada-calientita-suave.webp",
-            enlace: "https://meli.la/2KZWQKc"
-        },
-        {
-            titulo: "Colchón King Size",
-            descripcion: "Colchón orhttps://http2.mlstatic.com/D_NQ_NP_2X_898076-MLA121486599087_112026-F.webp",
-            categoria: "colchones",
-            imagen: "https://http2.mlstatic.com/D_NQ_NP_2X_898076-MLA121486599087_112026-F.webp",
-            enlace: "https://meli.la/1apSeK4"
+            categoria: "prendas de vestir",
+            imagen: "./sudadera.jpg",
+            enlace: "https://meli.la"
         }
-    ];    // ==========================================
-    // LÓGICA DE FUNCIONAMIENTO (NO TOCAR)
-    // ==========================================
+    ];
+
+    let productos = [];
+    let currentCategory = 'todos';
     const grid = document.getElementById('productGrid');
     const searchInput = document.getElementById('searchInput');
-    let currentCategory = 'todos';
+    const filterContainer = document.getElementById('filterContainer');
+
+    function parseCSV(text) {
+        const rows = [];
+        let row = [], cell = '', inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+            const c = text[i], next = text[i + 1];
+            if (inQuotes) {
+                if (c === '"' && next === '"') { cell += '"'; i++; }
+                else if (c === '"') { inQuotes = false; }
+                else { cell += c; }
+            } else {
+                if (c === '"') { inQuotes = true; }
+                else if (c === ',') { row.push(cell.trim()); cell = ''; }
+                else if (c === '\n' || (c === '\r' && next === '\n')) {
+                    if (c === '\r') i++;
+                    row.push(cell.trim());
+                    if (row.some(v => v !== '')) rows.push(row);
+                    row = []; cell = '';
+                } else { cell += c; }
+            }
+        }
+        if (cell !== '' || row.length > 0) {
+            row.push(cell.trim());
+            if (row.some(v => v !== '')) rows.push(row);
+        }
+        return rows;
+    }
+
+    function renderFilters() {
+        const categoriasUnicas = ['todos', ...new Set(productos.map(p => p.categoria.toLowerCase()).filter(Boolean))];
+        filterContainer.innerHTML = '';
+
+        categoriasUnicas.forEach(cat => {
+            const btn = document.createElement('button');
+            btn.className = 'filter-btn' + (cat === currentCategory ? ' active' : '');
+            btn.textContent = cat === 'todos' ? 'Todos' : cat;
+            btn.onclick = () => {
+                currentCategory = cat;
+                renderFilters();
+                renderProducts();
+            };
+            filterContainer.appendChild(btn);
+        });
+    }
+
+    async function cargarCatalogo() {
+        if (!GOOGLE_SHEETS_CSV_URL || GOOGLE_SHEETS_CSV_URL === "PEGA_AQUI_TU_ENLACE_CSV") {
+            productos = productosRespaldo;
+            renderFilters();
+            renderProducts();
+            return;
+        }
+
+        try {
+            const response = await fetch(GOOGLE_SHEETS_CSV_URL);
+            const csvText = await response.text();
+            const filas = parseCSV(csvText);
+
+            productos = filas.slice(1).map(cols => ({
+                titulo: cols[0] || "",
+                descripcion: cols[1] || "",
+                categoria: (cols[2] || "hogar").trim().toLowerCase(),
+                imagen: cols[3] || "",
+                enlace: cols[4] || "#"
+            })).filter(p => p.titulo !== "");
+
+            renderFilters();
+            renderProducts();
+        } catch (error) {
+            productos = productosRespaldo;
+            renderFilters();
+            renderProducts();
+        }
+    }
 
     function renderProducts() {
         const searchTerm = searchInput.value.toLowerCase();
@@ -147,6 +202,11 @@ html
             return matchesCat && matchesText;
         });
 
+        if (filtered.length === 0) {
+            grid.innerHTML = '<div class="status-msg">No se encontraron productos con esa búsqueda.</div>';
+            return;
+        }
+
         filtered.forEach(p => {
             grid.innerHTML += `
                 <div class="card">
@@ -157,23 +217,3 @@ html
                             <div class="card-title">${p.titulo}</div>
                             <div class="card-desc">${p.descripcion}</div>
                         </div>
-                        <a href="${p.enlace}" target="_blank" rel="noopener noreferrer" class="btn-buy">Ver en Mercado Libre</a>
-                    </div>
-                </div>
-            `;
-        });
-    }
-
-    function filterProducts(category, btn) {
-        currentCategory = category;
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderProducts();
-    }
-
-    searchInput.addEventListener('input', renderProducts);
-    renderProducts();
-</script>
-
-</body>
-</html>
