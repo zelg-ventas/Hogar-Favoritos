@@ -97,7 +97,6 @@ function iniciarAuto() {
     musicBtn.textContent = '🎵 Música';
   });
 }
-
 iniciarAuto();
 document.addEventListener('click', iniciarAuto);
 document.addEventListener('touchstart', iniciarAuto);
@@ -106,18 +105,6 @@ function toggleMusic() {
   if (bgMusic.paused) { bgMusic.play(); musicBtn.textContent = '⏸️ Pausar'; }
   else { bgMusic.pause(); musicBtn.textContent = '🎵 Música'; }
 }
-Usa el código con precaución.
-
-Qué hará este cambio:
-
-1. Intentará encender la música sola apenas abra la página.
-2. Si el celular la bloquea, el botón mostrará 🎵 Música y arrancará automáticamente en el instante en que el cliente toque la pantalla para bajar o ver un producto (cambiando el botón a ⏸️ Pausar).
-3. Asegúrate de que tu archivo en GitHub se llame exactamente mp3.mp3 en minúsculas.
-Si prefieres, te puedo enviar todo el archivo index.html completo y corregido (quitando las etiquetas duplicadas del encabezado) listo para que borres todo y pegues de una sola vez. ¿Te lo envío?
-Las respuestas de la IA pueden incluir errores. Para obtener asesoramiento financiero, consulta a un profesional. Más información
-Probar sin personalización
-
-
 search.addEventListener('input', verProductos);
 iniciar();
 </script>
