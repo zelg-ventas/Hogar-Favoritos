@@ -34,27 +34,35 @@ header p{font-size:0.85rem;color:var(--text)}
 .status-msg{text-align:center;grid-column:1/-1;padding:30px;color:var(--light)}
 #musicBtn{position:fixed;bottom:20px;right:20px;background:var(--secondary);color:#fff;border:none;border-radius:50px;padding:12px 18px;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,0.2);z-index:1000;cursor:pointer}
 footer{text-align:center;margin-top:40px;padding:0 16px;font-size:0.75rem;color:var(--light)}
+// Nevada intensa y fluida
+(function() {
+  function generarNieve() {
+    const copo = document.createElement('div');
+    copo.className = 'nieve-suave';
+    const figuras = ['❄', '❅', '❆', '✨', '•'];
+    copo.textContent = figuras[Math.floor(Math.random() * figuras.length)];
+    
+    // Posición y tamaños más variados (algunos grandes cerca, otros pequeños al fondo)
+    copo.style.left = Math.random() * 100 + 'vw';
+    copo.style.fontSize = (Math.random() * 18 + 10) + 'px';
+    copo.style.opacity = Math.random() * 0.7 + 0.3;
+    
+    // Velocidad más dinámica (entre 3.5 y 7 segundos)
+    const duracion = Math.random() * 3.5 + 3.5;
+    copo.style.animationDuration = duracion + 's';
+    
+    document.body.appendChild(copo);
+    setTimeout(() => copo.remove(), duracion * 1000);
+  }
 
-/* Efecto de nieve suave */
-.nieve-suave {
-  position: fixed;
-  top: -20px;
-  color: #4aa3df;
-  text-shadow: 0 0 3px rgba(0, 0, 0, 0.15);
-  user-select: none;
-  pointer-events: none;
-  z-index: 999999;
-  animation: caerSuave linear forwards;
-}
-@keyframes caerSuave {
-  0% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(50vh) translateX(15px); }
-  100% { transform: translateY(105vh) translateX(-10px); }
-}
-</style>
-</head>
-<body>
+  // Genera una ráfaga inicial para que se vea lleno desde el primer segundo
+  for (let i = 0; i < 25; i++) {
+    setTimeout(generarNieve, Math.random() * 2000);
+  }
 
+  // Crea un copo nuevo cada 110 milisegundos (casi 4 veces más intenso)
+  setInterval(generarNieve, 110);
+})();
 <div style="background: linear-gradient(90deg, #b30000, #d4af37, #0b5345); color: white; text-align: center; padding: 10px; font-weight: bold; font-size: 14px; letter-spacing: 0.5px;">
   🎄 ¡Especial de Fin de Año! ✨ Aprovecha nuestras ofertas de temporada 🥂
 </div>
