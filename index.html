@@ -5,45 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZELG - Esenciales para tu Hogar</title>
-<!-- Contenedor visual de la cuenta regresiva -->
-<div id="cuenta-regresiva" style="font-family: sans-serif; font-size: 1.5rem; font-weight: bold; text-align: center; padding: 15px; background: #f4f4f4; border-radius: 8px;">
-  Cargando tiempo...
-</div>
-
-<script>
-  // Cambia esta fecha y hora por tu fecha objetivo (Año-Mes-DíaTHora:Minuto:Segundo)
-  const fechaObjetivo = new Date("2027-01-01T00:00:00").getTime();
-
-  const intervalo = setInterval(() => {
-    const ahora = new Date().getTime();
-    const distancia = fechaObjetivo - ahora;
-
-    if (distancia < 0) {
-      clearInterval(intervalo);
-      document.getElementById("cuenta-regresiva").innerHTML = "¡El tiempo ha terminado!";
-      return;
-    }
-
-    const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
-    const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
-    const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
-
-    document.getElementById("cuenta-regresiva").innerHTML = 
-      `${dias}d ${horas}h ${minutos}m ${segundos}s`;
-  }, 1000);
-</script>
-Usa el código con precaución.
-Si quieres que adapte el código a tu proyecto, dime:
-La fecha y hora exacta a la que debe llegar el contador (o si prefieres un temporizador que se reinicie cada día).
-El diseño o colores que necesitas (por ejemplo, estilo banner de oferta, minimalista o festivo).
-
-
-
-
-Aquí tienes el código listo con la fecha configurada para el 31 de diciembre de 2026 a las 11:59 PM, con un diseño de banner llamativo ideal para destacar ofertas de fin de año en tu página.
-Pega este bloque en tu archivo index.html justo en el lugar donde quieras que aparezca (por ejemplo, debajo de tu encabezado):
-html
 <!-- Banner de Cuenta Regresiva -->
 <div id="banner-contador" style="background: linear-gradient(90deg, #b91c1c, #7f1d1d); color: #ffffff; text-align: center; padding: 14px 10px; font-family: sans-serif; border-radius: 8px; margin: 12px 0; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
   <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; color: #fde047; font-weight: bold;">
