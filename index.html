@@ -76,7 +76,7 @@ const intervalo=setInterval(()=>{const ahora=new Date().getTime(),distancia=fech
 
 (function(){const c=document.getElementById("zelgFireworksCanvas");if(!c)return;const x=c.getContext("2d");let p=[];function r(){c.width=window.innerWidth;c.height=window.innerHeight}window.addEventListener("resize",r);r();class P{constructor(a,b,col){this.x=a;this.y=b;this.c=col;const ang=Math.random()*Math.PI*2,sp=Math.random()*5+2;this.vx=Math.cos(ang)*sp;this.vy=Math.sin(ang)*sp;this.a=1;this.d=Math.random()*.015+.01}u(){this.vx*=.95;this.vy*=.95;this.vy+=.06;this.x+=this.vx;this.y+=this.vy;this.a-=this.d}w(){x.save();x.globalAlpha=Math.max(0,this.a);x.fillStyle=this.c;x.shadowBlur=6;x.shadowColor="#000";x.beginPath();x.arc(this.x,this.y,3.5,0,Math.PI*2);x.fill();x.restore()}}function l(){const px=Math.random()*c.width,py=Math.random()*(c.height*.6),cols=["#ff1744","#ff9100","#00e676","#2979ff","#d500f9","#ffd600"],col=cols[Math.floor(Math.random()*cols.length)];for(let i=0;i<45;i++)p.push(new P(px,py,col))}l();function anim(){x.clearRect(0,0,c.width,c.height);if(Math.random()<.05)l();for(let i=p.length-1;i>=0;i--){p[i].u();p[i].w();if(p[i].a<=0)p.splice(i,1)}requestAnimationFrame(anim)}anim()})();
 
-const CSV_URL="https://google.com";
+const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRB-NLikQWTVEQFXnjXbZYt0iMiqjn_aLsCdnoA7kvV6Akh85_TPKvNUJF0zTOXOEPpNKEQJFOk0uuW/pub?gid=0&single=true&output=csv";
 let productos=[],catActual="todos";
 const grid=document.getElementById("productGrid"),search=document.getElementById("searchInput"),filters=document.getElementById("filterContainer");
 
