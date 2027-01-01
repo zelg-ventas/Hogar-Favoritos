@@ -39,11 +39,11 @@ footer{text-align:center;margin-top:40px;padding:0 16px;font-size:0.75rem;color:
 </head>
 <body>
 
-<div id="banner-contador" style="background: linear-gradient(90deg, #b91c1c, #7f1d1d); color: #ffffff; text-align: center; padding: 14px 10px; font-family: sans-serif; border-radius: 8px; margin: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-  <div id="cuenta-regresiva" style="font-size: 1.5rem; font-weight: 800; letter-spacing: 1px;">Calculando...</div>
+<div id="banner-contador" style="background:linear-gradient(90deg,#b91c1c,#7f1d1d);color:#fff;text-align:center;padding:14px 10px;border-radius:8px;margin:12px;box-shadow:0 4px 6px rgba(0,0,0,0.1)">
+  <div id="cuenta-regresiva" style="font-size:1.5rem;font-weight:800;letter-spacing:1px">Calculando...</div>
 </div>
 
-<div style="background: linear-gradient(90deg, #b30000, #d4af37, #0b5345); color: white; text-align: center; padding: 10px; font-weight: bold; font-size: 14px; letter-spacing: 0.5px;">
+<div style="background:linear-gradient(90deg,#b30000,#d4af37,#0b5345);color:#fff;text-align:center;padding:10px;font-weight:bold;font-size:14px">
   ¡Especial de Año Nuevo! ✨ Aprovecha nuestras ofertas de temporada 🥂
 </div>
 
@@ -71,150 +71,30 @@ footer{text-align:center;margin-top:40px;padding:0 16px;font-size:0.75rem;color:
 <canvas id="zelgFireworksCanvas"></canvas>
 
 <script>
-// 1. Cuenta Regresiva
-const fechaObjetivo = new Date("2026-12-31T23:59:00").getTime();
-const intervalo = setInterval(() => {
-  const ahora = new Date().getTime();
-  const distancia = fechaObjetivo - ahora;
-  if (distancia <= 0) {
-    clearInterval(intervalo);
-    document.getElementById("cuenta-regresiva").innerHTML = "🎉 ¡Feliz Año Nuevo! 🎉";
-    return;
-  }
-  const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
-  const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
-  const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
-  const h = horas < 10 ? "0" + horas : horas;
-  const m = minutos < 10 ? "0" + minutos : minutos;
-  const s = segundos < 10 ? "0" + segundos : segundos;
-  document.getElementById("cuenta-regresiva").innerHTML = `${dias}d : ${h}h : ${m}m : ${s}s`;
-}, 1000);
+const fechaObjetivo=new Date("2026-12-31T23:59:00").getTime();
+const intervalo=setInterval(()=>{const ahora=new Date().getTime(),distancia=fechaObjetivo-ahora;if(distancia<=0){clearInterval(intervalo);document.getElementById("cuenta-regresiva").innerHTML="🎉 ¡Feliz Año Nuevo! 🎉";return}const d=Math.floor(distancia/864e5),h=Math.floor(distancia%864e5/36e5),m=Math.floor(distancia%36e5/6e4),s=Math.floor(distancia%6e4/1e3);document.getElementById("cuenta-regresiva").innerHTML=`${d}d : ${h<10?"0"+h:h}h : ${m<10?"0"+m:m}m : ${s<10?"0"+s:s}s`},1e3);
 
-// 2. Fuegos Artificiales
-(function() {
-  const fwCanvas = document.getElementById('zelgFireworksCanvas');
-  if (!fwCanvas) return;
-  const fwCtx = fwCanvas.getContext('2d');
-  let fwParticles = [];
+(function(){const c=document.getElementById("zelgFireworksCanvas");if(!c)return;const x=c.getContext("2d");let p=[];function r(){c.width=window.innerWidth;c.height=window.innerHeight}window.addEventListener("resize",r);r();class P{constructor(a,b,col){this.x=a;this.y=b;this.c=col;const ang=Math.random()*Math.PI*2,sp=Math.random()*5+2;this.vx=Math.cos(ang)*sp;this.vy=Math.sin(ang)*sp;this.a=1;this.d=Math.random()*.015+.01}u(){this.vx*=.95;this.vy*=.95;this.vy+=.06;this.x+=this.vx;this.y+=this.vy;this.a-=this.d}w(){x.save();x.globalAlpha=Math.max(0,this.a);x.fillStyle=this.c;x.shadowBlur=6;x.shadowColor="#000";x.beginPath();x.arc(this.x,this.y,3.5,0,Math.PI*2);x.fill();x.restore()}}function l(){const px=Math.random()*c.width,py=Math.random()*(c.height*.6),cols=["#ff1744","#ff9100","#00e676","#2979ff","#d500f9","#ffd600"],col=cols[Math.floor(Math.random()*cols.length)];for(let i=0;i<45;i++)p.push(new P(px,py,col))}l();function anim(){x.clearRect(0,0,c.width,c.height);if(Math.random()<.05)l();for(let i=p.length-1;i>=0;i--){p[i].u();p[i].w();if(p[i].a<=0)p.splice(i,1)}requestAnimationFrame(anim)}anim()})();
 
-  function fwResize() {
-    fwCanvas.width = window.innerWidth;
-    fwCanvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', fwResize);
-  fwResize();
+const CSV_URL="https://google.com";
+let productos=[],catActual="todos";
+const grid=document.getElementById("productGrid"),search=document.getElementById("searchInput"),filters=document.getElementById("filterContainer");
 
-  class FwParticle {
-    constructor(x, y, color) {
-      this.x = x;
-      this.y = y;
-      this.color = color;
-      const angle = Math.random() * Math.PI * 2;
-      const speed = Math.random() * 5 + 2;
-      this.vx = Math.cos(angle) * speed;
-      this.vy = Math.sin(angle) * speed;
-      this.alpha = 1;
-      this.decay = Math.random() * 0.015 + 0.01;
-    }
-    update() {
-      this.vx *= 0.95;
-      this.vy *= 0.95;
-      this.vy += 0.06;
-      this.x += this.vx;
-      this.y += this.vy;
-      this.alpha -= this.decay;
-    }
-    draw() {
-      fwCtx.save();
-      fwCtx.globalAlpha = Math.max(0, this.alpha);
-      fwCtx.fillStyle = this.color;
-      fwCtx.shadowBlur = 6;
-      fwCtx.shadowColor = '#000000';
-      fwCtx.beginPath();
-      fwCtx.arc(this.x, this.y, 3.5, 0, Math.PI * 2);
-      fwCtx.fill();
-      fwCtx.restore();
-    }
-  }
+function parseCSV(t){return t.split(/\r?\n/).slice(1).map(l=>{const c=l.split(",");return{titulo:(c[0]||"").trim(),desc:(c[1]||"").trim(),cat:(c[2]||"hogar").trim().toLowerCase(),img:(c[3]||"").trim(),link:(c[4]||"#").trim(),precio:(c[5]||"").trim(),descuento:(c[6]||"").trim()}}).filter(p=>p.titulo)}
+function verFiltros(){const cats=["todos",...new Set(productos.map(p=>p.cat))];filters.innerHTML=cats.map(c=>`<button class="filter-btn ${c===catActual?"active":""}" onclick="setCat('${c}')">${c==="todos"?"Todos":c}</button>`).join("")}
+function setCat(c){catActual=c;verFiltros();verProductos()}
+function formatPrecio(pr,de){if(!pr&&!de)return"";let h='<div class="price-box">';if(de&&de.includes("$"))h+=`<span class="old-price">${de}</span>`;h+='<div class="price-row">';if(pr)h+=`<span class="price">${pr}</span>`;if(de&&!de.includes("$"))h+=`<span class="discount">${de}</span>`;return h+"</div></div>"}
+function verProductos(){const q=search.value.toLowerCase(),f=productos.filter(p=>(catActual==="todos"||p.cat===catActual)&&(p.titulo.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));if(!f.length){grid.innerHTML='<div class="status-msg">Sin resultados.</div>';return}grid.innerHTML=f.map(p=>`<div class="card"><img src="${p.img||"https://placehold.co"}" referrerpolicy="no-referrer" onerror="this.src='https://placehold.co'"><div class="card-body"><div><div class="tag">${p.cat}</div><div class="card-title">${p.titulo}</div><div class="card-desc">${p.desc}</div></div><div>${formatPrecio(p.precio,p.descuento)}<a href="${p.link}" target="_blank" class="btn-buy">Ver en Mercado Libre</a></div></div></div>`).join("")}
 
-  function fwLaunch() {
-    const x = Math.random() * fwCanvas.width;
-    const y = Math.random() * (fwCanvas.height * 0.6);
-    const colors = ['#ff1744', '#ff9100', '#00e676', '#2979ff', '#d500f9', '#ffd600'];
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    for (let i = 0; i < 45; i++) {
-      fwParticles.push(new FwParticle(x, y, color));
-    }
-  }
+async function iniciar(){try{const r=await fetch(CSV_URL+"&t="+Date.now());productos=parseCSV(await r.text());verFiltros();verProductos()}catch(e){grid.innerHTML='<div class="status-msg">Error al cargar la hoja de Google Sheets.</div>'}}
 
-  fwLaunch();
+const bgMusic=document.getElementById("bgMusic"),musicBtn=document.getElementById("musicBtn");bgMusic.volume=.25;
+function iniciarAuto(){if(!bgMusic.paused)return;bgMusic.play().then(()=>{musicBtn.textContent="⏸️ Pausar";["click","touchstart","scroll","keydown"].forEach(ev=>document.removeEventListener(ev,iniciarAuto))}).catch(()=>{musicBtn.textContent="🎵 Música"})}
+window.addEventListener("load",iniciarAuto);["click","touchstart","scroll","keydown"].forEach(ev=>document.addEventListener(ev,iniciarAuto,{passive:true}));
+function toggleMusic(){if(bgMusic.paused){bgMusic.play();musicBtn.textContent="⏸️ Pausar"}else{bgMusic.pause();musicBtn.textContent="🎵 Música"}}
 
-  function fwAnimate() {
-    fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
-    if (Math.random() < 0.05) fwLaunch();
-    for (let i = fwParticles.length - 1; i >= 0; i--) {
-      fwParticles[i].update();
-      fwParticles[i].draw();
-      if (fwParticles[i].alpha <= 0) fwParticles.splice(i, 1);
-    }
-    requestAnimationFrame(fwAnimate);
-  }
-  fwAnimate();
-})();
-
-// 3. Catálogo Google Sheets
-const CSV_URL = "https://google.com";
-let productos = [], catActual = 'todos';
-const grid = document.getElementById('productGrid');
-const search = document.getElementById('searchInput');
-const filters = document.getElementById('filterContainer');
-
-function parseCSV(t) {
-  return t.split(/\r?\n/).slice(1).map(l => {
-    const c = l.split(',');
-    return {
-      titulo: (c[0]||'').trim(),
-      desc: (c[1]||'').trim(),
-      cat: (c[2]||'hogar').trim().toLowerCase(),
-      img: (c[3]||'').trim(),
-      link: (c[4]||'#').trim(),
-      precio: (c[5]||'').trim(),
-      descuento: (c[6]||'').trim()
-    };
-  }).filter(p => p.titulo);
-}
-
-function verFiltros() {
-  const cats = ['todos', ...new Set(productos.map(p => p.cat))];
-  filters.innerHTML = cats.map(c => `<button class="filter-btn ${c===catActual?'active':''}" onclick="setCat('${c}')">${c==='todos'?'Todos':c}</button>`).join('');
-}
-
-function setCat(c) {
-  catActual = c;
-  verFiltros();
-  verProductos();
-}
-
-function formatPrecio(precio, descuento) {
-  if (!precio && !descuento) return '';
-  let html = '<div class="price-box">';
-  if (descuento && descuento.includes('$')) {
-    html += `<span class="old-price">${descuento}</span>`;
-  }
-  html += '<div class="price-row">';
-  if (precio) html += `<span class="price">${precio}</span>`;
-  if (descuento && !descuento.includes('$')) {
-    html += `<span class="discount">${descuento}</span>`;
-  }
-  html += '</div></div>';
-  return html;
-}
-
-function verProductos() {
-  const q = search.value.toLowerCase();
-  const f = productos.filter(p => (catActual==='todos' || p.cat===catActual) && (p.titulo.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
-  if (!f.length) {
-    grid.innerHTML = '<div class="status-msg">Sin resultados.</div>';
-    return;
-  }
+search.addEventListener("input",verProductos);
+iniciar();
+</script>
+</body>
+</html>
