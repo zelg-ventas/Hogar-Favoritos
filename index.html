@@ -1,47 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZELG - Esenciales para tu Hogar</title>
-<!-- Banner de Cuenta Regresiva -->
-<div id="banner-contador" style="background: linear-gradient(90deg, #b91c1c, #7f1d1d); color: #ffffff; text-align: center; padding: 14px 10px; font-family: sans-serif; border-radius: 8px; margin: 12px 0; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-  <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; color: #fde047; font-weight: bold;">
-  
-  </div>
-  <div id="cuenta-regresiva" style="font-size: 1.5rem; font-weight: 800; letter-spacing: 1px;">
-    Calculando...
-  </div>
-</div>
-
-<script>
-  const fechaObjetivo = new Date("2026-12-31T23:59:00").getTime();
-
-  const intervalo = setInterval(() => {
-    const ahora = new Date().getTime();
-    const distancia = fechaObjetivo - ahora;
-
-    if (distancia <= 0) {
-      clearInterval(intervalo);
-      document.getElementById("cuenta-regresiva").innerHTML = "🎉 ¡Feliz Año Nuevo! 🎉";
-      return;
-    }
-
-    const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
-    const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
-    const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
-
-    // Agrega un cero a la izquierda si el número es menor a 10
-    const h = horas < 10 ? "0" + horas : horas;
-    const m = minutos < 10 ? "0" + minutos : minutos;
-    const s = segundos < 10 ? "0" + segundos : segundos;
-
-    document.getElementById("cuenta-regresiva").innerHTML = 
-      `${dias}d : ${h}h : ${m}m : ${s}s`;
-  }, 1000);
-</script>
 <style>
 :root{--primary:#ffe600;--secondary:#2d3277;--bg:#f5f5f5;--card:#fff;--text:#333;--light:#666;--green:#00a650}
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
@@ -73,98 +35,26 @@ header p{font-size:0.85rem;color:var(--text)}
 #musicBtn{position:fixed;bottom:20px;right:20px;background:var(--secondary);color:#fff;border:none;border-radius:50px;padding:12px 18px;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,0.2);z-index:1000;cursor:pointer}
 footer{text-align:center;margin-top:40px;padding:0 16px;font-size:0.75rem;color:var(--light)}
 
-<!-- Efecto de Fuegos Artificiales (no bloquea clics) -->
-<canvas id="fireworksCanvas"></canvas>
-
-<style>
-  #fireworksCanvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none; /* Permite hacer clic en los productos sin problema */
-    z-index: 9999;
-  }
+/* Lienzo de Fuegos Artificiales */
+#zelgFireworksCanvas {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 999999 !important;
+}
 </style>
-
-<script>
-  const canvas = document.getElementById('fireworksCanvas');
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-
-  class Particle {
-    constructor(x, y, color) {
-      this.x = x;
-      this.y = y;
-      this.color = color;
-      const angle = Math.random() * Math.PI * 2;
-      const speed = Math.random() * 4 + 1.5;
-      this.vx = Math.cos(angle) * speed;
-      this.vy = Math.sin(angle) * speed;
-      this.alpha = 1;
-      this.decay = Math.random() * 0.02 + 0.015;
-    }
-
-    update() {
-      this.vx *= 0.96;
-      this.vy *= 0.96;
-      this.vy += 0.05; // Gravedad suave
-      this.x += this.vx;
-      this.y += this.vy;
-      this.alpha -= this.decay;
-    }
-
-    draw() {
-      ctx.save();
-      ctx.globalAlpha = this.alpha;
-      ctx.fillStyle = this.color;
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-  }
-
-  function createFirework() {
-    const x = Math.random() * canvas.width;
-    const y = Math.random() * (canvas.height * 0.5); // Explotan en la mitad superior
-    const colors = ['#ff3b30', '#ffcc00', '#34c759', '#007aff', '#af52de', '#ffffff'];
-    const color = colors[Math.floor(Math.random() * colors.length)];
-
-    for (let i = 0; i < 35; i++) {
-      particles.push(new Particle(x, y, color));
-    }
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // Probabilidad de lanzar un nuevo fuego artificial (ajústalo si quieres más o menos)
-    if (Math.random() < 0.04) {
-      createFirework();
-    }
-
-    for (let i = particles.length - 1; i >= 0; i--) {
-      particles[i].update();
-      particles[i].draw();
-      if (particles[i].alpha <= 0) {
-        particles.splice(i, 1);
-      }
-    }
-    requestAnimationFrame(animate);
-  }
-
-  animate();
-</script>
+</head>
 <body>
+
+<!-- Banner de Cuenta Regresiva -->
+<div id="banner-contador" style="background: linear-gradient(90deg, #b91c1c, #7f1d1d); color: #ffffff; text-align: center; padding: 14px 10px; font-family: sans-serif; border-radius: 8px; margin: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+  <div id="cuenta-regresiva" style="font-size: 1.5rem; font-weight: 800; letter-spacing: 1px;">
+    Calculando...
+  </div>
+</div>
 
 <div style="background: linear-gradient(90deg, #b30000, #d4af37, #0b5345); color: white; text-align: center; padding: 10px; font-weight: bold; font-size: 14px; letter-spacing: 0.5px;">
     ¡Especial de Año Nuevo! ✨ Aprovecha nuestras ofertas de temporada 🥂
@@ -191,32 +81,117 @@ footer{text-align:center;margin-top:40px;padding:0 16px;font-size:0.75rem;color:
   <p>Como Afiliado de Mercado Libre, percibo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
 </footer>
 
+<!-- Canvas de Fuegos Artificiales -->
+<canvas id="zelgFireworksCanvas"></canvas>
+
 <script>
-// Nevada intensa y fluida
+// 1. Cuenta Regresiva
+const fechaObjetivo = new Date("2026-12-31T23:59:00").getTime();
+const intervalo = setInterval(() => {
+  const ahora = new Date().getTime();
+  const distancia = fechaObjetivo - ahora;
+
+  if (distancia <= 0) {
+    clearInterval(intervalo);
+    document.getElementById("cuenta-regresiva").innerHTML = "🎉 ¡Feliz Año Nuevo! 🎉";
+    return;
+  }
+
+  const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+  const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+  const h = horas < 10 ? "0" + horas : horas;
+  const m = minutos < 10 ? "0" + minutos : minutos;
+  const s = segundos < 10 ? "0" + segundos : segundos;
+
+  document.getElementById("cuenta-regresiva").innerHTML = `${dias}d : ${h}h : ${m}m : ${s}s`;
+}, 1000);
+
+// 2. Fuegos Artificiales
 (function() {
-  function generarNieve() {
-    const copo = document.createElement('div');
-    copo.className = 'nieve-suave';
-    const figuras = ['❄', '❅', '❆', '✨', '•'];
-    copo.textContent = figuras[Math.floor(Math.random() * figuras.length)];
-    copo.style.left = Math.random() * 100 + 'vw';
-    copo.style.fontSize = (Math.random() * 18 + 10) + 'px';
-    copo.style.opacity = Math.random() * 0.7 + 0.3;
-    const duracion = Math.random() * 3.5 + 3.5;
-    copo.style.animationDuration = duracion + 's';
-    
-    document.body.appendChild(copo);
-    setTimeout(() => copo.remove(), duracion * 1000);
+  const fwCanvas = document.getElementById('zelgFireworksCanvas');
+  if (!fwCanvas) return;
+  const fwCtx = fwCanvas.getContext('2d');
+  let fwParticles = [];
+
+  function fwResize() {
+    fwCanvas.width = window.innerWidth;
+    fwCanvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', fwResize);
+  fwResize();
+
+  class FwParticle {
+    constructor(x, y, color) {
+      this.x = x;
+      this.y = y;
+      this.color = color;
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 5 + 2;
+      this.vx = Math.cos(angle) * speed;
+      this.vy = Math.sin(angle) * speed;
+      this.alpha = 1;
+      this.decay = Math.random() * 0.015 + 0.01;
+    }
+
+    update() {
+      this.vx *= 0.95;
+      this.vy *= 0.95;
+      this.vy += 0.06;
+      this.x += this.vx;
+      this.y += this.vy;
+      this.alpha -= this.decay;
+    }
+
+    draw() {
+      fwCtx.save();
+      fwCtx.globalAlpha = Math.max(0, this.alpha);
+      fwCtx.fillStyle = this.color;
+      fwCtx.shadowBlur = 6;
+      fwCtx.shadowColor = '#000000';
+      fwCtx.beginPath();
+      fwCtx.arc(this.x, this.y, 3.5, 0, Math.PI * 2);
+      fwCtx.fill();
+      fwCtx.restore();
+    }
   }
 
-  for (let i = 0; i < 25; i++) {
-    setTimeout(generarNieve, Math.random() * 2000);
+  function fwLaunch() {
+    const x = Math.random() * fwCanvas.width;
+    const y = Math.random() * (fwCanvas.height * 0.6);
+    const colors = ['#ff1744', '#ff9100', '#00e676', '#2979ff', '#d500f9', '#ffd600'];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    for (let i = 0; i < 45; i++) {
+      fwParticles.push(new FwParticle(x, y, color));
+    }
   }
 
-  setInterval(generarNieve, 110);
+  fwLaunch();
+
+  function fwAnimate() {
+    fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+    if (Math.random() < 0.05) {
+      fwLaunch();
+    }
+
+    for (let i = fwParticles.length - 1; i >= 0; i--) {
+      fwParticles[i].update();
+      fwParticles[i].draw();
+      if (fwParticles[i].alpha <= 0) {
+        fwParticles.splice(i, 1);
+      }
+    }
+    requestAnimationFrame(fwAnimate);
+  }
+
+  fwAnimate();
 })();
 
-// Catálogo Google Sheets
+// 3. Catálogo Google Sheets
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRB-NLikQWTVEQFXnjXbZYt0iMiqjn_aLsCdnoA7kvV6Akh85_TPKvNUJF0zTOXOEPpNKEQJFOk0uuW/pub?gid=0&single=true&output=csv";
 let productos = [], catActual = 'todos';
 const grid = document.getElementById('productGrid');
@@ -276,64 +251,3 @@ function verProductos() {
       <img src="${p.img || 'https://placehold.co'}" referrerpolicy="no-referrer" onerror="this.src='https://placehold.co'">
       <div class="card-body">
         <div>
-          <div class="tag">${p.cat}</div>
-          <div class="card-title">${p.titulo}</div>
-          <div class="card-desc">${p.desc}</div>
-        </div>
-        <div>
-          ${formatPrecio(p.precio, p.descuento)}
-          <a href="${p.link}" target="_blank" class="btn-buy">Ver en Mercado Libre</a>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-async function iniciar() {
-  try {
-    const r = await fetch(CSV_URL + "&t=" + Date.now());
-    productos = parseCSV(await r.text());
-    verFiltros();
-    verProductos();
-  } catch (e) {
-    grid.innerHTML = '<div class="status-msg">Error al cargar la hoja de Google Sheets.</div>';
-  }
-}
-
-// Música de fondo
-const bgMusic = document.getElementById('bgMusic');
-const musicBtn = document.getElementById('musicBtn');
-bgMusic.volume = 0.25;
-
-function iniciarAuto() {
-  if (!bgMusic.paused) return;
-  bgMusic.play().then(() => {
-    musicBtn.textContent = '⏸️ Pausar';
-    ['click', 'touchstart', 'scroll', 'keydown'].forEach(ev => 
-      document.removeEventListener(ev, iniciarAuto)
-    );
-  }).catch(() => {
-    musicBtn.textContent = '🎵 Música';
-  });
-}
-
-window.addEventListener('load', iniciarAuto);
-['click', 'touchstart', 'scroll', 'keydown'].forEach(ev => 
-  document.addEventListener(ev, iniciarAuto, { passive: true })
-);
-
-function toggleMusic() {
-  if (bgMusic.paused) {
-    bgMusic.play();
-    musicBtn.textContent = '⏸️ Pausar';
-  } else {
-    bgMusic.pause();
-    musicBtn.textContent = '🎵 Música';
-  }
-}
-
-search.addEventListener('input', verProductos);
-iniciar();
-</script>
-</body>
-</html>
